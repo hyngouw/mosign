@@ -46,6 +46,17 @@ def test_scroll_start_event_fires_once():
     assert seen == ["scroll_up"]
 
 
+def test_holding_tab_gesture_keeps_switching():
+    acts = RecordingActions()
+    c = Controller(acts, stable_frames=3, tab_cooldown=1.0)
+    t = feed(c, "next_tab", 10)               # ~0.3 s: one switch right away
+    assert acts.calls.count(("next_tab",)) == 1
+    t = feed(c, "next_tab", 70, t)            # held to ~2.6 s: two more
+    assert acts.calls.count(("next_tab",)) == 3
+    feed(c, None, 60, t)                      # let go: stops
+    assert acts.calls.count(("next_tab",)) == 3
+
+
 def test_tab_fires_once_and_respects_cooldown():
     acts = RecordingActions()
     c = Controller(acts, stable_frames=3, tab_cooldown=1.0)

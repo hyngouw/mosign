@@ -21,8 +21,9 @@ Point your index finger the way you want to go (other fingers curled, thumb eith
 |---|---|
 | Point up | Scroll up (keeps going while you point) |
 | Point down | Scroll down (keeps going while you point) |
-| Point left | Previous tab (Ctrl+Shift+Tab) |
-| Point right | Next tab (Ctrl+Tab) |
+| Point left | Previous tab (Ctrl+Shift+Tab); keep pointing to keep going |
+| Point right | Next tab (Ctrl+Tab); keep pointing to keep going |
+| Thumbs-up turned sideways (only the thumb out), thumb left / right | Previous / next tab (hold to keep going) |
 | Rock horns (index + pinky), hold 1 second | Turn tracking off / back on |
 | Pinky up (only the pinky), hold 1 second | Hide / show the gesture menu |
 | Anything else / lower your hand | Stop / no action |
@@ -41,7 +42,7 @@ If your camera can't see you and you need to get past the tutorial, click the X 
 Mosign has two parts:
 
 - **The cat**, a little calico that lives on your screen above every app. When you switch tabs it **jumps onto the tab you moved to**: point right and it leaps onto the next tab, point left and it leaps back. It sits on the right side of the active tab, next to the close button. While you scroll it looks up or down. Pause tracking and it **falls asleep** (eyes closed, floating Z's); wake it and it opens its eyes wide. On macOS it finds the tabs through the Accessibility permission Mosign already needs, and works with Chrome, Safari, Edge, Brave and Firefox. When it can't see any tabs (Windows, a full-screen browser with the tab bar hidden, or another app in front), it sits in the top-right corner and hops left or right in place.
-- **The gesture menu**, in the top-right corner below the cat's spot. It shows every gesture with an illustrated hand in its own mint tile and lights up the one you're doing; a small status pill shows what just happened, hold progress, or "Paused". Hold your pinky up for 1 second to hide or show the menu. Clicks go straight through the cat and the menu, and neither takes focus away from your browser. Both also show over full-screen apps; if they don't on your Mac, start Mosign once with `--hide-dock-icon` (remembered; `--show-dock-icon` undoes it).
+- **The gesture menu**, in the top-right corner below the cat's spot. It shows every gesture with an illustrated hand in its own mint tile and lights up the one you're doing; a small status pill shows what just happened or hold progress, and while tracking is off a dark "Tracking paused" card shows the rock-horns hand you hold to resume. Hold your pinky up for 1 second to hide or show the menu. Clicks go straight through the cat and the menu, and neither takes focus away from your browser. Both also show over full-screen apps; if they don't on your Mac, start Mosign once with `--hide-dock-icon` (remembered; `--show-dock-icon` undoes it).
 - **The Mosign window**, a light-green window that shows your camera with your hand's skeleton drawn on top, plus a card that says which gesture it sees. This is also where the quick tour runs. You can move it out of the way or minimise it; closing it quits Mosign.
 
 | Key / button (in the Mosign window) | Action |
@@ -52,7 +53,7 @@ Mosign has two parts:
 | `O` / **Tour** | Run the quick tour again (or end a replayed tour) |
 | `Q` / **Quit** | Quit |
 
-Settings are saved in `~/.mosign/config.json` (camera, scroll speed, hold time, etc.).
+Settings are saved in `~/.mosign/config.json` (camera, scroll speed, hold time, etc.). Holding a tab gesture switches one tab every `tab_cooldown` seconds (default 1.0); lower it to move through tabs faster.
 
 ## Requirements
 

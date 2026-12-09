@@ -20,7 +20,7 @@ class Config:
     camera_index: int = 0
     scroll_amount: int = 1       # per frame; raise on macOS if scrolling feels slow
     stable_frames: int = 3       # gesture must be steady this many frames to count
-    tab_cooldown: float = 1.0    # seconds between tab switches
+    tab_cooldown: float = 1.0    # seconds between tab switches (also the repeat rate while held)
     hold_seconds: float = 1.0    # how long to hold the special gestures
     menu_visible: bool = True    # gesture reference menu in the top right
     onboarding_complete: bool = False  # first-run tour finished

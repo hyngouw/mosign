@@ -63,15 +63,20 @@ def is_pointing_pose(up):
     return up - {"thumb"} == {"index"}
 
 
-def pointing_direction(lm):
-    """Which way the index finger points on screen: up/down/left/right/None.
+def is_thumb_pose(up):
+    """Only the thumb out: a thumbs-up, turned sideways to switch tabs."""
+    return up == {"thumb"}
 
-    Uses the line from the index knuckle (5) to the index tip (8). Angles
-    near a diagonal return None so the gesture never flickers between two
-    directions.
+
+def pointing_direction(lm, base=5, tip=8):
+    """Which way a finger points on screen: up/down/left/right/None.
+
+    Uses the line from the finger's knuckle to its tip (index by default:
+    5 -> 8; the thumb is 2 -> 4). Angles near a diagonal return None so the
+    gesture never flickers between two directions.
     """
-    vx = lm[8][0] - lm[5][0]
-    vy = lm[8][1] - lm[5][1]
+    vx = lm[tip][0] - lm[base][0]
+    vy = lm[tip][1] - lm[base][1]
     palm = dist(lm[WRIST], lm[9]) or 1e-6
     if math.hypot(vx, vy) / palm < MIN_POINT_LENGTH:
         return None
@@ -113,6 +118,7 @@ def classify_landmarks(lm):
 
     Point your index finger the way you want to go:
     up = scroll up, down = scroll down, left = previous tab, right = next tab.
+    A sideways thumbs-up also switches tabs: thumb left = previous, right = next.
     Hold "rock horns" to turn tracking on or off.
     Hold up just your pinky to show or hide the gesture menu.
     """
@@ -125,6 +131,11 @@ def classify_landmarks(lm):
         return TOGGLE_MENU
     if is_pointing_pose(up):
         return _DIRECTION_TO_LABEL.get(pointing_direction(lm))
+    if is_thumb_pose(up):
+        # left/right only: an upright thumbs-up must not scroll by accident
+        direction = pointing_direction(lm, base=2, tip=4)
+        if direction in ("left", "right"):
+            return _DIRECTION_TO_LABEL[direction]
     return None
 
 
