@@ -95,3 +95,15 @@ def test_hold_trigger_fires_once_per_hold():
 @pytest.mark.parametrize("fingers", [{"pinky"}, {"pinky", "thumb"}])
 def test_pinky_is_the_menu_gesture(fingers):
     assert classify_landmarks(make_hand(fingers)) == "toggle_menu"
+
+
+# the thumb points 37 deg left of straight up in the upright test hand
+@pytest.mark.parametrize("rotation,label", [
+    (37, "prev_tab"),      # thumb points left
+    (60, "prev_tab"),      # a little tilt is fine
+    (-143, "next_tab"),    # thumb points right
+    (-53, None),           # ordinary upright thumbs-up: ignored
+    (127, None),           # thumbs-down: ignored
+])
+def test_sideways_thumb_switches_tabs(rotation, label):
+    assert classify_landmarks(make_hand({"thumb"}, rotation)) == label

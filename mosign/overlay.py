@@ -28,8 +28,9 @@ from mosign.icons import draw_gesture_icon
 
 # Sizes in logical pixels (multiplied by `scale`, e.g. 2 on Retina screens)
 WIDTH = 248
-HOME_HEIGHT = 140   # top part: the cat's home spot + the status pill
-STATUS_Y = 122      # centre of the status pill
+HOME_HEIGHT = 166   # top part: the cat's home spot + the status pill
+STATUS_Y = 128      # centre of the status pill
+PAUSED_H = 58       # the bigger "paused" card, so it stands out over any page
 HOME_FEET_Y = 100   # where the cat's feet go when it's home
 MENU_GAP = 4
 MENU_HEADER = 36
@@ -122,7 +123,7 @@ class Overlay:
     def _draw(self, view, now, background):
         img = self._base(view.menu_visible, background)
         text = TextLayer()
-        self._draw_status(img, text, view)
+        self._draw_status(img, text, view, now)
         if view.menu_visible:
             self._draw_menu(img, text, view, now)
         text.flush(img)
@@ -152,7 +153,22 @@ class Overlay:
         text.add(label, (rect.cx, rect.cy), fs, color, True, "mm")
         return rect
 
-    def _draw_status(self, img, text, view):
+    def _draw_paused(self, img, text, now):
+        """Dark card with the rock-horns hand, so "paused" and how to undo it read at a glance."""
+        s = self.scale
+        box = self._r(SIDE, STATUS_Y - PAUSED_H / 2 + 4, WIDTH - 2 * SIDE, PAUSED_H)
+        rounded_rect(img, box, self._px(16), theme.TEXT)
+        rounded_rect(img, box, self._px(16), theme.YELLOW, max(2, self._px(2)))
+        icon = Rect(box.x + self._px(7), box.y + self._px(7), box.h - self._px(14), box.h - self._px(14))
+        rounded_rect(img, icon, self._px(10), theme.YELLOW_SOFT)
+        roi = img[icon.y:icon.bottom, icon.x:icon.right]
+        draw_gesture_icon(roi, (icon.w / 2, icon.h / 2), icon.h * 1.05, TOGGLE_TRACKING, now)
+        tx = icon.right + self._px(10)
+        text.add("Tracking paused", (tx, box.cy - 9 * s), self._px(15), theme.WHITE, True, "lm")
+        text.add("Hold rock horns to resume", (tx, box.cy + 11 * s), self._px(11), theme.YELLOW,
+                 True, "lm")
+
+    def _draw_status(self, img, text, view, now):
         """Hold progress, "paused", or what just happened. Nothing when idle."""
         s = self.scale
         cx, cy = WIDTH * s / 2, STATUS_Y * s
@@ -168,8 +184,7 @@ class Overlay:
                        pill.w - self._px(24), self._px(5))
             progress_bar(img, bar, progress)
         elif not view.awake:
-            self._pill(img, text, cx, cy, "Paused · hold rock horns", theme.YELLOW_SOFT,
-                       theme.TEXT, 12, theme.YELLOW)
+            self._draw_paused(img, text, now)
         elif self._flash:
             self._pill(img, text, cx, cy, self._flash[0], theme.YELLOW, theme.TEXT, 12)
 
