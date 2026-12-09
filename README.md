@@ -21,9 +21,9 @@ Point your index finger the way you want to go (other fingers curled, thumb eith
 |---|---|
 | Point up | Scroll up (keeps going while you point) |
 | Point down | Scroll down (keeps going while you point) |
-| Point left | Previous tab (Ctrl+Shift+Tab) |
-| Point right | Next tab (Ctrl+Tab) |
-| Thumbs-up turned sideways (only the thumb out), thumb left / right | Previous / next tab |
+| Point left | Previous tab (Ctrl+Shift+Tab); keep pointing to keep going |
+| Point right | Next tab (Ctrl+Tab); keep pointing to keep going |
+| Thumbs-up turned sideways (only the thumb out), thumb left / right | Previous / next tab (hold to keep going) |
 | Rock horns (index + pinky), hold 1 second | Turn tracking off / back on |
 | Pinky up (only the pinky), hold 1 second | Hide / show the gesture menu |
 | Anything else / lower your hand | Stop / no action |
@@ -53,7 +53,7 @@ Mosign has two parts:
 | `O` / **Tour** | Run the quick tour again (or end a replayed tour) |
 | `Q` / **Quit** | Quit |
 
-Settings are saved in `~/.mosign/config.json` (camera, scroll speed, hold time, etc.).
+Settings are saved in `~/.mosign/config.json` (camera, scroll speed, hold time, etc.). Holding a tab gesture switches one tab every `tab_cooldown` seconds (default 1.0); lower it to move through tabs faster.
 
 ## Requirements
 

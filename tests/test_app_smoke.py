@@ -296,7 +296,8 @@ def test_cat_jumps_to_the_next_tab_right_away(make):
     assert out.cat_feet[0] == pytest.approx(Engine.perch((500, 30, 190, 34))[0])
     assert out.cat_feet[0] > start
     tabs.info.active = 2            # browser catches up: cat stays put
-    out = settle(engine, 60, 3.0, hand=None)
+    engine.tracker.hand = None      # let go, or holding would switch again
+    out = settle(engine, 60, 3.0)
     assert out.cat_feet[0] == pytest.approx(Engine.perch((500, 30, 190, 34))[0])
 
 
@@ -306,7 +307,9 @@ def test_cat_returns_if_the_browser_never_switches(make):
     engine, _ = make()
     engine.tabs = FakeTabs(active=1)
     settle(engine, 30, 0)
-    out = settle(engine, 90, 2.0, hand=make_hand({"index"}, rotation=-90))
+    settle(engine, 25, 2.0, hand=make_hand({"index"}, rotation=-90))
+    engine.tracker.hand = None      # one switch only: holding would repeat it
+    out = settle(engine, 65, 3.0)
     assert out.cat_feet[0] == pytest.approx(Engine.perch((300, 30, 190, 34))[0])
 
 
@@ -326,6 +329,8 @@ def test_without_tabs_cat_stays_home_and_hops(make):
     engine.tracker.hand = make_hand({"index"}, rotation=90)    # point left
     xs = []
     for i in range(40):
+        if i == 20:
+            engine.tracker.hand = None   # let go, or holding would hop again
         out = engine.step(1 + i / 30)
         xs.append(out.cat_feet[0])
     assert min(xs) < 1300 - 5                 # hopped left...

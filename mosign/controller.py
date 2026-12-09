@@ -14,7 +14,8 @@ from mosign.gestures import (
 
 
 class Controller:
-    """Scrolls while you hold a point up/down; switches a tab once per point.
+    """Scrolls while you hold a point up/down; switches tabs while you hold a point left/right
+    (one right away, then one every `tab_cooldown` seconds until you let go).
 
     Holding the wake gesture (rock horns) for HOLD_SECONDS turns tracking off;
     holding it again turns it back on. While asleep nothing else does anything.
@@ -84,17 +85,18 @@ class Controller:
 
         # Something new is being shown
         if confirmed != self.last_gesture:
-            if confirmed in (NEXT_TAB, PREV_TAB):
-                if now - self.last_tab_time > self.tab_cooldown:
-                    if confirmed == NEXT_TAB:
-                        self.actions.next_tab()
-                    else:
-                        self.actions.prev_tab()
-                    self.last_tab_time = now
-                    self.events.append(confirmed)
-            elif confirmed in (SCROLL_UP, SCROLL_DOWN):
+            if confirmed in (SCROLL_UP, SCROLL_DOWN):
                 self.events.append(confirmed)
             self.last_gesture = confirmed
+
+        # Switch a tab right away, then one more every tab_cooldown while held.
+        if confirmed in (NEXT_TAB, PREV_TAB) and now - self.last_tab_time >= self.tab_cooldown:
+            if confirmed == NEXT_TAB:
+                self.actions.next_tab()
+            else:
+                self.actions.prev_tab()
+            self.last_tab_time = now
+            self.events.append(confirmed)
 
         # Scroll only while the finger is still pointing up or down.
         if confirmed == SCROLL_UP:
