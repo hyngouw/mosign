@@ -60,9 +60,29 @@ CAMERA_LETTERBOX = theme.PANEL_ALT   # behind the camera picture
 NO_CAMERA_BG = theme.YELLOW          # the no-camera picture is the brand yellow
 LOGO_PATH = Path(__file__).resolve().parent / "assets" / "logo.png"
 BUTTON_GAP = 12
+HOVER_SECONDS = 0.15   # how long a button takes to fade to its hover colour
 HEADER_DROP = 6      # centres the header contents between the window top and the camera (y=88)
 STATUS_RISE = 18     # status card contents sit this much higher (top gap ≈ side padding)
 CAT_HEIGHT_EMPTY = 168
+
+
+def _ease(t):
+    """CSS `ease` (cubic-bezier .25, .1, .25, 1): the curve the prototype's buttons use."""
+    t = min(1.0, max(0.0, t))
+    x1, y1, x2, y2 = 0.25, 0.1, 0.25, 1.0
+    u = t
+    for _ in range(8):   # solve bezier_x(u) = t
+        x = 3 * (1 - u) ** 2 * u * x1 + 3 * (1 - u) * u ** 2 * x2 + u ** 3
+        dx = (3 * (1 - u) ** 2 * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u ** 2 * (1 - x2))
+        if abs(dx) < 1e-6:
+            break
+        u = min(1.0, max(0.0, u - (x - t) / dx))
+    return 3 * (1 - u) ** 2 * u * y1 + 3 * (1 - u) * u ** 2 * y2 + u ** 3
+
+
+def _mix(a, b, t):
+    """Blend two BGR colours: t=0 gives a, t=1 gives b."""
+    return tuple(int(round(x + (y - x) * t)) for x, y in zip(a, b))
 
 
 @lru_cache(maxsize=4)
@@ -123,6 +143,7 @@ class UI:
         self._commands = []
         self._toast = None   # (text, until)
         self._flash = None   # (text, until)
+        self._hover = {}     # button command -> (0..1 hover amount, time of last update)
         self.buttons = []
         with drawing_scale(self.scale):
             self._camera_mask = rounded_mask(CAMERA.w, CAMERA.h, 18)
@@ -230,7 +251,7 @@ class UI:
         self._draw_camera(img, text, view, now)
         self._draw_status(img, text, view)
         self.buttons = self._layout_buttons(view)
-        self._draw_buttons(img, text)
+        self._draw_buttons(img, text, now)
         self._draw_extras(img, text, view, now)
         if self._toast:
             self._draw_toast(img, text, self._toast[0])
@@ -383,21 +404,31 @@ class UI:
                    if view.awake else "Gestures are ignored until you wake tracking.")
             text.add(tip, (x, y + 142), 15, theme.MUTED, False, "lm")
 
-    def _draw_buttons(self, img, text):
+    def _hover_amount(self, command, hovered, now):
+        """0..1, easing toward 1 while the mouse is over the button and back to 0 after (0.15 s)."""
+        value, last = self._hover.get(command, (0.0, now))
+        step = max(0.0, now - last) / HOVER_SECONDS
+        value = min(1.0, value + step) if hovered else max(0.0, value - step)
+        self._hover[command] = (value, now)
+        return value
+
+    def _draw_buttons(self, img, text, now=0.0):
         mx, my = self.mouse
         for b in self.buttons:
-            hover = b.rect.contains(mx, my)
-            fill = theme.YELLOW if hover else theme.PANEL
-            border = theme.YELLOW if hover else theme.BORDER
-            rounded_rect(img, b.rect, 22, fill)
-            rounded_rect(img, b.rect, 22, border, 1)
+            t = _ease(self._hover_amount(b.command, b.rect.contains(mx, my), now))
+            # hover: fade to the primary yellow, no visible border, and lift 1px (as in the prototype)
+            fill = _mix(theme.PANEL, theme.YELLOW, t)
+            border = _mix(theme.BORDER, theme.YELLOW, t)
+            rect = Rect(b.rect.x, b.rect.y - t, b.rect.w, b.rect.h)   # rises 1px, smoothly
+            rounded_rect(img, rect, 22, fill)
+            rounded_rect(img, rect, 22, border, 1)
             # label and key letter centred together, so equal-width buttons stay balanced.
             # The letter is plain light text with no box around it.
             lw = TextLayer.measure(b.label, 15, True)[0]
             kw = TextLayer.measure(b.key, 14, False)[0]
-            left = b.rect.cx - (lw + 8 + kw) / 2
-            text.add(b.label, (left, b.rect.cy), 15, theme.TEXT, True, "lm")
-            text.add(b.key, (left + lw + 8, b.rect.cy), 14, theme.TEXT if hover else theme.MUTED, False, "lm")
+            left = rect.cx - (lw + 8 + kw) / 2
+            text.add(b.label, (left, rect.cy), 15, theme.TEXT, True, "lm")
+            text.add(b.key, (left + lw + 8, rect.cy), 14, _mix(theme.MUTED, theme.TEXT, t), False, "lm")
 
     def _draw_toast(self, img, text, label):
         self._pill(img, text, CAMERA.cx, CAMERA.y + 30, label, theme.GREEN_DARK, None,
