@@ -11,6 +11,7 @@ without touching the keyboard or mouse. A little cat keeps you company.
 
 ![macOS](https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-60A5FA?style=for-the-badge)
 
 **[Download the latest release](https://github.com/hyngouw/mosign/releases/latest)** · **[See the gestures](#gestures)** · **[Meet the team](#team)**
 
@@ -122,3 +123,7 @@ The cat's artwork comes from the "feed cat" Rive community file (21865-41430).
     <td align="center" width="50%"><a href="https://github.com/kmdr03"><img src="https://github.com/kmdr03.png?size=192" width="96" alt="Kaitlyn Dela Rosa" /></a><br/><b>Kaitlyn Dela Rosa</b><br/><a href="https://github.com/kmdr03">@kmdr03</a></td>
   </tr>
 </table>
+
+## License
+
+[MIT](LICENSE). The cat artwork comes from a Rive community file and keeps its own terms (see Credits).
