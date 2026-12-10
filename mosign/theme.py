@@ -18,23 +18,25 @@ def bgr(hex_color):
     return (b, g, r)
 
 
-# Mosign design system: butter-yellow window, white cards, mint tiles,
-# brand yellow (#F6DE5E) and green (#2C9E36), dark green text.
-BG = bgr("#FFF4B8")           # window background (butter)
-PANEL = bgr("#FFFFFF")        # cards
-PANEL_ALT = bgr("#EAF4E7")    # mint: tiles and rows inside cards
-BORDER = bgr("#D3E3CF")
-GREEN_SOFT = bgr("#DDEFD8")
-GREEN = bgr("#2C9E36")
-GREEN_DARK = bgr("#1F6F2B")
-TEXT = bgr("#1F3D23")         # main text: ~10:1 contrast on BG
-MUTED = bgr("#5D7260")        # secondary text: ~4.6:1 contrast on BG
-YELLOW = bgr("#F6DE5E")       # the app icon's yellow
-YELLOW_HOVER = bgr("#EBCB3A")  # primary button under the mouse
-YELLOW_SOFT = bgr("#FFF4B8")
-YELLOW_DARK = bgr("#6B5600")  # readable text on yellow-soft
+# Mosign palette: primary #FEC35A, secondary #FF9933, contrast #010000, neutral #FBF9EF.
+# The control window is soft butter with white buttons and cards.
+BG = bgr("#FCE6BC")           # window background (soft butter, same as the gesture guide)
+PANEL = bgr("#FFFFFF")        # cards and buttons
+PANEL_ALT = bgr("#F4EEDB")    # tiles and rows inside cards
+BORDER = bgr("#D9CBA4")
+NEUTRAL = bgr("#FBF9EF")      # neutral
+GREEN_SOFT = bgr("#FBF9EF")   # (name kept) light chip fill, dimmed hand, tracks
+GREEN = bgr("#010000")        # (name kept) contrast: accent text, dark chips
+GREEN_DARK = bgr("#010000")   # (name kept) contrast: outlines, toast
+SECONDARY = bgr("#FF9933")    # status dots, hover
+TEXT = bgr("#010000")         # main text: contrast
+MUTED = bgr("#4A4236")        # secondary text
+YELLOW = bgr("#FEC35A")       # primary
+YELLOW_HOVER = bgr("#FF9933")  # primary button under the mouse (secondary)
+YELLOW_SOFT = bgr("#FFF1D0")  # soft tint of the primary
+YELLOW_DARK = bgr("#010000")  # text on yellow-soft
 WHITE = (255, 255, 255)
-SHADOW = bgr("#2F5A3A")
+SHADOW = bgr("#010000")
 
 _BOLD_FONTS = [
     "/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf",   # macOS

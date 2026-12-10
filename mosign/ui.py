@@ -56,7 +56,8 @@ CAMERA = Rect(24, 88, 720, 405)     # 16:9 camera view
 STATUS = Rect(24, 509, 720, 182)    # "right now" / tour card
 BAR = Rect(24, 707, 720, 56)
 
-CAMERA_LETTERBOX = theme.PANEL_ALT   # mint behind the camera picture
+CAMERA_LETTERBOX = theme.PANEL_ALT   # behind the camera picture
+NO_CAMERA_BG = theme.YELLOW          # the no-camera picture is the brand yellow
 LOGO_PATH = Path(__file__).resolve().parent / "assets" / "logo.png"
 BUTTON_GAP = 12
 HEADER_DROP = 6      # centres the header contents between the window top and the camera (y=88)
@@ -264,18 +265,17 @@ class UI:
         mark = _logo(S(32))
         if mark is not None:
             blend_rgba(img, mark, S(logo.cx) - mark.shape[1] // 2, S(logo.cy) - mark.shape[0] // 2)
-        text.add("Mosign", (84, 38 + HEADER_DROP), 28, theme.GREEN, "brand", "lm")
-        tw = TextLayer.measure("Mosign", 28, "brand")[0]
-        text.add("hand gesture control", (84 + tw + 12, 40 + HEADER_DROP), 15, theme.MUTED, False, "lm")
+        text.add("Mosign", (84, 29 + HEADER_DROP), 28, theme.TEXT, "brand", "lm")
+        text.add("Hand gesture control", (84, 52 + HEADER_DROP), 15, theme.MUTED, False, "lm")
 
         if view.awake:
             r = self._pill(img, text, WIDTH - 24, 38 + HEADER_DROP, "Tracking on", theme.YELLOW, None,
-                           theme.TEXT, dot=theme.GREEN, align="r")
+                           theme.TEXT, dot=theme.SECONDARY, align="r")
         else:
             r = self._pill(img, text, WIDTH - 24, 38 + HEADER_DROP, "Paused", theme.PANEL, theme.BORDER,
                            theme.MUTED, dot=theme.MUTED, align="r")
         self._pill(img, text, r.x - 10, 38 + HEADER_DROP, view.camera_label, theme.PANEL, theme.BORDER,
-                   theme.TEXT, dot=theme.GREEN if view.frame is not None else theme.MUTED,
+                   theme.TEXT, dot=theme.SECONDARY if view.frame is not None else theme.MUTED,
                    align="r")
 
     def camera_fit(self, frame):
@@ -302,7 +302,7 @@ class UI:
         cam = region(img, CAMERA)
         r = corner_size(self._camera_mask)
         behind = save_corners(cam, r)       # what the rounded corners must show
-        cam[:] = CAMERA_LETTERBOX
+        cam[:] = NO_CAMERA_BG if view.frame is None else CAMERA_LETTERBOX
         if view.frame is None:
             round_corners(cam, self._camera_mask, r, behind)
             self._draw_empty_cat(img, now)
@@ -391,13 +391,13 @@ class UI:
             border = theme.YELLOW if hover else theme.BORDER
             rounded_rect(img, b.rect, 22, fill)
             rounded_rect(img, b.rect, 22, border, 1)
-            # label and key badge centred together, so equal-width buttons stay balanced
+            # label and key letter centred together, so equal-width buttons stay balanced.
+            # The letter is plain light text with no box around it.
             lw = TextLayer.measure(b.label, 15, True)[0]
-            left = b.rect.cx - (lw + 10 + 24) / 2
+            kw = TextLayer.measure(b.key, 14, False)[0]
+            left = b.rect.cx - (lw + 8 + kw) / 2
             text.add(b.label, (left, b.rect.cy), 15, theme.TEXT, True, "lm")
-            badge = Rect(int(left + lw + 10), b.rect.cy - 12, 24, 24)
-            rounded_rect(img, badge, 7, theme.WHITE if hover else theme.PANEL_ALT)
-            text.add(b.key, (badge.cx, badge.cy), 13, theme.GREEN, True, "mm")
+            text.add(b.key, (left + lw + 8, b.rect.cy), 14, theme.TEXT if hover else theme.MUTED, False, "lm")
 
     def _draw_toast(self, img, text, label):
         self._pill(img, text, CAMERA.cx, CAMERA.y + 30, label, theme.GREEN_DARK, None,

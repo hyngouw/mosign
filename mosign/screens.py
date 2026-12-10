@@ -41,8 +41,8 @@ WIDTH, HEIGHT = 768, 780
 
 SKY_TOP = theme.BG            # the pale header band of the camera screen
 WINDOW = Rect(0, 0, WIDTH, HEIGHT)   # every screen is one card that fills the whole window
-TUTORIAL_BG = theme.bgr("#FFF8D6")   # the light yellow around the X button
-HALO = theme.bgr("#FBE98A")        # the pale disc behind the cat
+TUTORIAL_BG = theme.bgr("#FFF3DA")   # the light yellow around the X button
+HALO = theme.bgr("#FFD98A")        # the pale disc behind the cat
 CAT_HEIGHT = 190
 
 
@@ -374,4 +374,4 @@ class FlowScreens:
                 for j, line in enumerate(wrap_text(step.tray, 12, slot.w - 10, True)[:2]):
                     text.add(line, (slot.cx, slot.y + 82 + j * 15), 12, theme.TEXT, True, "mm")
             else:
-                rounded_rect(img, slot, 16, theme.bgr("#F3F8F1"))
+                rounded_rect(img, slot, 16, theme.NEUTRAL)
