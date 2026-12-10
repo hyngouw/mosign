@@ -185,3 +185,23 @@ def test_camera_picture_has_rounded_corners_at_every_scale():
         middle = img[int((CAMERA.y + 200) * scale), int((CAMERA.x + 360) * scale)]
         assert tuple(int(c) for c in corner) != (30, 30, 30)      # corner shows the window, not the picture
         assert tuple(int(c) for c in middle) == (30, 30, 30)
+
+
+def test_button_hover_fades_to_primary_and_lifts():
+    from mosign import theme
+    from mosign.ui import UI, View, _mix
+
+    ui = UI()
+    view = View()
+    ui.render(view, 0.0)
+    btn = next(b for b in ui.buttons if b.command == "swap_camera")
+    cx, cy = btn.rect.cx, btn.rect.cy
+    idle = ui.render(view, 0.1)
+    ui.hover(cx, cy)
+    ui.render(view, 0.2)
+    hot = ui.render(view, 0.5)   # well past the 0.15 s fade
+    sample = (int(ui.scale * (btn.rect.x + 8)), int(ui.scale * cy))
+    assert tuple(hot[sample[1], sample[0]]) == theme.YELLOW
+    assert tuple(idle[sample[1], sample[0]]) == theme.PANEL
+    assert _mix(theme.PANEL, theme.YELLOW, 0.0) == theme.PANEL
+    assert _mix(theme.PANEL, theme.YELLOW, 1.0) == theme.YELLOW
