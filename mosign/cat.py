@@ -1,6 +1,6 @@
 """The cat: drawn from the layers of the "feed cat" Rive file (assets/cat).
 
-The .riv file only animates eating / gagging, so everything Mosign needs is
+The Rive file only animates eating / gagging, so everything Mosign needs is
 done here on the separate layers: breathing, blinking, a swaying tail,
 looking up / down while you scroll, sleeping (closed eyes + Z's) while
 tracking is paused, and squash-and-stretch for jumps.
