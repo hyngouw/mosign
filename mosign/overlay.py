@@ -192,7 +192,7 @@ class Overlay:
         s = self.scale
         box = self._menu_card()
         # the gesture guide is one butter container with a white row per gesture
-        card(img, box, self._px(16), theme.YELLOW_SOFT, theme.BORDER)
+        card(img, box, self._px(16), theme.BG, theme.BORDER)
         text.add("Gesture guide", (box.x + 14 * s, box.y + 20 * s), self._px(12), theme.TEXT,
                  True, "lm")
 
