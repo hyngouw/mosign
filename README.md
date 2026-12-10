@@ -16,7 +16,7 @@ without touching the keyboard or mouse. A little cat keeps you company.
 ![macOS](https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 
-**[Download the latest release](https://github.com/hyngouw/mosign/releases/latest)** · **[See the gestures](#gestures)** · **[Run from source](#run-from-source)**
+**[Download the latest release](https://github.com/hyngouw/mosign/releases/latest)** · **[See the gestures](#gestures)** · **[Run from source](#run-from-source)** · **[Meet the team](#team)**
 
 <br/>
 
@@ -192,7 +192,11 @@ docs/                   README images
 
 The cat's artwork comes from the "feed cat" Rive file (`mosign/assets/cat/source-feed-cat.riv`, community file 21865-41430). Mosign uses its image layers and animates them itself. Check the file's licence on Rive before you publish builds widely.
 
-<div align="center">
-<br/>
-Made by <b>Hy Ngo</b>
-</div>
+## Team
+
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="https://github.com/hyngouw"><img src="https://github.com/hyngouw.png?size=192" width="96" alt="Hy Ngo" /></a><br/><b>Hy Ngo</b><br/><a href="https://github.com/hyngouw">@hyngouw</a></td>
+    <td align="center" width="50%"><a href="https://github.com/kmdr03"><img src="https://github.com/kmdr03.png?size=192" width="96" alt="Kaitlyn Dela Rosa" /></a><br/><b>Kaitlyn Dela Rosa</b><br/><a href="https://github.com/kmdr03">@kmdr03</a></td>
+  </tr>
+</table>
