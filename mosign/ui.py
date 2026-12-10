@@ -66,6 +66,20 @@ STATUS_RISE = 18     # status card contents sit this much higher (top gap ≈ si
 CAT_HEIGHT_EMPTY = 168
 
 
+def _ease(t):
+    """CSS `ease` (cubic-bezier .25, .1, .25, 1): the curve the prototype's buttons use."""
+    t = min(1.0, max(0.0, t))
+    x1, y1, x2, y2 = 0.25, 0.1, 0.25, 1.0
+    u = t
+    for _ in range(8):   # solve bezier_x(u) = t
+        x = 3 * (1 - u) ** 2 * u * x1 + 3 * (1 - u) * u ** 2 * x2 + u ** 3
+        dx = (3 * (1 - u) ** 2 * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u ** 2 * (1 - x2))
+        if abs(dx) < 1e-6:
+            break
+        u = min(1.0, max(0.0, u - (x - t) / dx))
+    return 3 * (1 - u) ** 2 * u * y1 + 3 * (1 - u) * u ** 2 * y2 + u ** 3
+
+
 def _mix(a, b, t):
     """Blend two BGR colours: t=0 gives a, t=1 gives b."""
     return tuple(int(round(x + (y - x) * t)) for x, y in zip(a, b))
@@ -401,11 +415,11 @@ class UI:
     def _draw_buttons(self, img, text, now=0.0):
         mx, my = self.mouse
         for b in self.buttons:
-            t = self._hover_amount(b.command, b.rect.contains(mx, my), now)
+            t = _ease(self._hover_amount(b.command, b.rect.contains(mx, my), now))
             # hover: fade to the primary yellow, no visible border, and lift 1px (as in the prototype)
             fill = _mix(theme.PANEL, theme.YELLOW, t)
             border = _mix(theme.BORDER, theme.YELLOW, t)
-            rect = Rect(b.rect.x, b.rect.y - int(round(t)), b.rect.w, b.rect.h)
+            rect = Rect(b.rect.x, b.rect.y - t, b.rect.w, b.rect.h)   # rises 1px, smoothly
             rounded_rect(img, rect, 22, fill)
             rounded_rect(img, rect, 22, border, 1)
             # label and key letter centred together, so equal-width buttons stay balanced.
