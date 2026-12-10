@@ -140,7 +140,7 @@ python -m pip install -r requirements.txt
 python gesture_control.py      # or: python -m mosign
 ```
 
-On Intel Macs, `requirements.txt` automatically installs MediaPipe 0.10.14, because newer Intel builds need packages that have to be compiled. With newer MediaPipe versions, the first run downloads a small hand model (about 8 MB) to `~/.mosign/models`.
+On Intel Macs, `requirements.txt` automatically installs MediaPipe 0.10.15, because newer Intel builds need packages that have to be compiled. With newer MediaPipe versions, the first run downloads a small hand model (about 8 MB) to `~/.mosign/models`.
 
 **macOS permissions:** go to **System Settings > Privacy & Security** and enable your terminal app (Terminal, iTerm, or VS Code) under **Camera** and **Accessibility**, then quit and reopen the terminal.
 
